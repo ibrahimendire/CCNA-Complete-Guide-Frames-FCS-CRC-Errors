@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CCNA Complete Guide – Frames, FCS, CRC & Errors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #333;
+    margin: 0;
+}
+header {
+    background: #0a66c2;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+section {
+    background: white;
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+h2 {
+    color: #0a66c2;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+h3 {
+    color: #084a8f;
+}
+ul, ol {
+    margin-left: 20px;
+}
+.diagram {
+    background: #f0f4ff;
+    padding: 15px;
+    font-family: monospace;
+    border-left: 5px solid #0a66c2;
+    margin: 15px 0;
+}
+.question {
+    background: #f0f4ff;
+    padding: 20px;
+    margin-top: 25px;
+    border-left: 6px solid #0a66c2;
+}
+.answer {
+    display: none;
+    background: #e6fffa;
+    padding: 15px;
+    margin-top: 10px;
+    border-left: 6px solid #20c997;
+}
+button {
+    background: #0a66c2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+button:hover {
+    background: #084a8f;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+code {
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+</style>
+
+<script>
+function toggleAnswer(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === "none") ? "block" : "none";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>CCNA Complete Networking Lecture</h1>
+<p>From Absolute Basics → Exam‑Level Understanding</p>
+</header>
+
+<section>
+<h2>Lesson 1: What Is Networking?</h2>
+<p>
+A <strong>network</strong> is a group of devices that communicate to share data.
+Examples include computers, phones, servers, printers, and switches.
+</p>
+
+<p>
+Because data is electrical or wireless signals, it must follow strict rules
+so devices understand each other.
+</p>
+
+<p>
+These rules are called <strong>protocols</strong>.
+</p>
+</section>
+
+<section>
+<h2>Lesson 2: How Data Travels</h2>
+
+<h3>Why data is broken into pieces</h3>
+<p>
+Large data (files, videos, web pages) is divided into smaller units so it can:
+</p>
+<ul>
+<li>Travel efficiently</li>
+<li>Be retransmitted if errors occur</li>
+<li>Be processed quickly</li>
+</ul>
+
+<h3>Ethernet Frame</h3>
+<div class="diagram">
+| Destination MAC | Source MAC | DATA | FCS |
+</div>
+
+<p>
+This structure is called an <strong>Ethernet Frame</strong>.
+</p>
+</section>
+
+<section>
+<h2>Lesson 3: Switches (Layer 2 Devices)</h2>
+
+<p>
+A <strong>switch</strong> operates at OSI Layer 2 and uses MAC addresses to forward frames.
+</p>
+
+<h3>What a switch does:</h3>
+<ol>
+<li>Receives a frame</li>
+<li>Checks the frame for errors</li>
+<li>Looks up destination MAC</li>
+<li>Forwards or drops the frame</li>
+</ol>
+</section>
+
+<section>
+<h2>Lesson 4: Errors in Networking</h2>
+
+<p>
+Errors are normal in networking and can be caused by:
+</p>
+<ul>
+<li>Electrical interference</li>
+<li>Bad cables</li>
+<li>Faulty network cards</li>
+<li>Duplex mismatches</li>
+</ul>
+
+<p>
+To detect these errors, Ethernet uses <strong>FCS</strong>.
+</p>
+</section>
+
+<section>
+<h2>Lesson 5: Frame Check Sequence (FCS)</h2>
+
+<p>
+The <strong>Frame Check Sequence</strong> is an error‑detection field at the end of a frame.
+</p>
+
+<h3>How it works:</h3>
+<ol>
+<li>Sender calculates a value using CRC</li>
+<li>Value is placed in FCS field</li>
+<li>Receiver recalculates CRC</li>
+<li>Values are compared</li>
+</ol>
+
+<div class="diagram">
+Sender CRC = 101010<br>
+Receiver CRC = 101010 ✅ (Good Frame)
+</div>
+
+<div class="diagram">
+Sender CRC = 101010<br>
+Receiver CRC = 111000 ❌ (Bad Frame)
+</div>
+</section>
+
+<section>
+<h2>Lesson 6: CRC (Cyclic Redundancy Check)</h2>
+
+<p>
+<strong>CRC</strong> is the mathematical algorithm used to generate the FCS.
+</p>
+
+<p><strong>CCNA Rule:</strong></p>
+<code>FCS failure = CRC error</code>
+</section>
+
+<section>
+<h2>Lesson 7: What Happens When a Frame Is Bad?</h2>
+
+<p>
+If a switch detects an FCS failure:
+</p>
+<ul>
+<li>The frame is <strong>dropped</strong></li>
+<li>The frame is <strong>not forwarded</strong></li>
+<li>Error counters increase</li>
+</ul>
+</section>
+
+<section>
+<h2>Lesson 8: Interface Error Counters</h2>
+
+<table>
+<tr><th>Counter</th><th>Meaning</th></tr>
+<tr><td>Input Errors</td><td>Total receive errors</td></tr>
+<tr><td>CRC</td><td>FCS failures</td></tr>
+<tr><td>Giants</td><td>Frames too large</td></tr>
+<tr><td>Runts</td><td>Frames too small</td></tr>
+<tr><td>Frame</td><td>Alignment errors</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Lesson 9: CCNA Exam Questions</h2>
+
+<div class="question">
+<strong>Q1:</strong> A frame enters a switch and fails the FCS. Which counters increase?<br>
+A. input errors<br>B. frame<br>C. giants<br>D. CRC<br>E. runts<br>
+<button onclick="toggleAnswer('q1')">Show Answer</button>
+<div class="answer" id="q1">
+✅ <strong>A and D</strong><br>
+FCS failure causes CRC errors and increments input errors.
+</div>
+</div>
+
+<div class="question">
+<strong>Q2:</strong> What algorithm generates the Frame Check Sequence?<br>
+A. STP<br>B. ARP<br>C. CRC<br>D. ICMP<br>
+<button onclick="toggleAnswer('q2')">Show Answer</button>
+<div class="answer" id="q2">
+✅ <strong>C</strong><br>
+CRC generates the FCS.
+</div>
+</div>
+
+<div class="question">
+<strong>Q3:</strong> Which counter increments for frames larger than 1518 bytes?<br>
+A. Runts<br>B. CRC<br>C. Input errors<br>D. Giants<br>
+<button onclick="toggleAnswer('q3')">Show Answer</button>
+<div class="answer" id="q3">
+✅ <strong>D</strong><br>
+Giants are oversized frames.
+</div>
+</div>
+
+<div class="question">
+<strong>Q4:</strong> Which OSI layer is responsible for FCS?<br>
+A. Layer 1<br>B. Layer 2<br>C. Layer 3<br>D. Layer 4<br>
+<button onclick="toggleAnswer('q4')">Show Answer</button>
+<div class="answer" id="q4">
+✅ <strong>B</strong><br>
+FCS is a Data Link Layer (Layer 2) function.
+</div>
+</div>
+
+<div class="question">
+<strong>Q5:</strong> What does a switch do with a frame that fails CRC?<br>
+A. Forward it<br>B. Retransmit it<br>C. Drop it<br>D. Send ICMP<br>
+<button onclick="toggleAnswer('q5')">Show Answer</button>
+<div class="answer" id="q5">
+✅ <strong>C</strong><br>
+Switches silently drop bad frames.
+</div>
+</div>
+
+</section>
+
+<footer>
+<p>CCNA Complete Study Guide • GitHub Pages • Keep Learning 🚀</p>
+</footer>
+
+</body>
+</html>
